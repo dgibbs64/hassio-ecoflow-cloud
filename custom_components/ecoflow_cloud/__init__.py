@@ -2,6 +2,7 @@ import logging
 from typing import Any, Final
 
 import aiohttp
+from homeassistant.components.diagnostics import async_redact_data
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
@@ -53,6 +54,7 @@ CONF_API_HOST: Final = "api_host"
 CONF_ACCESS_KEY: Final = "access_key"
 CONF_SECRET_KEY: Final = "secret_key"
 CONF_GROUP: Final = "group"
+CONF_TO_REDACT: Final = {CONF_USERNAME, CONF_PASSWORD, CONF_ACCESS_KEY, CONF_SECRET_KEY}
 CONF_DEVICE_LIST: Final = "devices_list"
 CONF_ENTRY_ID: Final = "entry_id"
 
@@ -68,10 +70,12 @@ OPTS_REFRESH_PERIOD_SEC: Final = "refresh_period_sec"
 OPTS_ASSUME_OFFLINE_SEC: Final = "assume_offline_sec"
 OPTS_VERBOSE_STATUS_MODE: Final = "verbose_status_mode"
 OPTS_RESET_SENSORS_ON_OFFLINE: Final = "reset_sensors_on_offline"
+OPTS_ENERGY_UPDATE_INTERVAL_SEC: Final = "energy_update_interval_sec"
 
 DEFAULT_REFRESH_PERIOD_SEC: Final = 5
 DEFAULT_ASSUME_OFFLINE_SEC: Final = 300  # 5 minutes
 DEFAULT_RESET_SENSORS_ON_OFFLINE: Final = True
+DEFAULT_ENERGY_UPDATE_INTERVAL_SEC: Final = 0  # 0 = write on every source update
 
 _STATUS_COORDINATOR_KEY = "__status_coordinator"
 
@@ -240,6 +244,12 @@ def extract_devices(entry: ConfigEntry) -> dict[str, DeviceData]:
                 entry.options[CONF_DEVICE_LIST][sn][OPTS_VERBOSE_STATUS_MODE],
                 entry.options[CONF_DEVICE_LIST][sn][OPTS_ASSUME_OFFLINE_SEC],
                 entry.options[CONF_DEVICE_LIST][sn][OPTS_RESET_SENSORS_ON_OFFLINE],
+                # Read with a default instead of a VERSION bump + migration: an absent key simply means
+                # "off", and keeping the entry version unchanged lets a user roll back to an older
+                # release without "migration failed".
+                entry.options[CONF_DEVICE_LIST][sn].get(
+                    OPTS_ENERGY_UPDATE_INTERVAL_SEC, DEFAULT_ENERGY_UPDATE_INTERVAL_SEC
+                ),
             ),
             None,
             None,
@@ -256,7 +266,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
     if entry.version != CONFIG_VERSION:
         return False
 
-    _LOGGER.info("Setup entry %s (data = %s)", str(entry), str(entry.data))
+    _LOGGER.info("Setup entry %s (data = %s)", str(entry), async_redact_data(entry.data, CONF_TO_REDACT))
     api_client: EcoflowApiClient
     if ECOFLOW_DOMAIN not in hass.data:
         hass.data[ECOFLOW_DOMAIN] = {}

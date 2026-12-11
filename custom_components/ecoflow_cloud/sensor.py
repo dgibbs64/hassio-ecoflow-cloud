@@ -2,12 +2,17 @@ import inspect
 import logging
 import re
 import struct
+import time
 from collections import OrderedDict
 from collections.abc import Mapping
 from datetime import datetime, timedelta
+from decimal import Decimal
 from typing import Any, override
 
-from homeassistant.components.integration.sensor import IntegrationSensor  # pyright: ignore[reportMissingImports]
+from homeassistant.components.integration.sensor import (  # pyright: ignore[reportMissingImports]
+    IntegrationSensor,
+    IntegrationSensorExtraStoredData,
+)
 from homeassistant.components.sensor import (  # pyright: ignore[reportMissingImports]
     SensorDeviceClass,
     SensorEntity,
@@ -16,6 +21,7 @@ from homeassistant.components.sensor import (  # pyright: ignore[reportMissingIm
 from homeassistant.config_entries import ConfigEntry  # pyright: ignore[reportMissingImports]
 from homeassistant.const import (  # pyright: ignore[reportMissingImports]
     PERCENTAGE,
+    SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
     STATE_UNAVAILABLE,
     STATE_UNKNOWN,
     UnitOfElectricCurrent,
@@ -61,6 +67,8 @@ _LOGGER = logging.getLogger(__name__)
 
 # HA 2025.8 added a `hass` argument to IntegrationSensor.__init__ and 2026.8 removed it again
 _INTEGRATION_SENSOR_TAKES_HASS = "hass" in inspect.signature(IntegrationSensor.__init__).parameters
+# HA 2026.11 made `device_class` a required argument of IntegrationSensor.__init__
+_INTEGRATION_SENSOR_TAKES_DEVICE_CLASS = "device_class" in inspect.signature(IntegrationSensor.__init__).parameters
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback):
@@ -133,6 +141,13 @@ class FanSensorEntity(BaseSensorEntity):
 
 class MiscSensorEntity(BaseSensorEntity):
     _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+
+class RssiSensorEntity(BaseSensorEntity):
+    _attr_device_class = SensorDeviceClass.SIGNAL_STRENGTH
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_native_unit_of_measurement = SIGNAL_STRENGTH_DECIBELS_MILLIWATT
+    _attr_state_class = SensorStateClass.MEASUREMENT
 
 
 class DcModeStateSensorEntity(MiscSensorEntity):
@@ -337,7 +352,6 @@ class TempSensorEntity(BaseSensorEntity):
     _attr_entity_category = EntityCategory.DIAGNOSTIC
     _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
     _attr_state_class = SensorStateClass.MEASUREMENT
-    _attr_native_value = 0
 
 
 class CelsiusSensorEntity(TempSensorEntity):
@@ -945,11 +959,15 @@ class IntegralEnergySensorEntity(IntegrationSensor):
     _attr_entity_registry_visible_default = False
 
     def __init__(self, base: WattsSensorEntity, enabled_default: bool = True):
-        version_kwargs: dict[str, Any] = {"hass": base.coordinator.hass} if _INTEGRATION_SENSOR_TAKES_HASS else {}
+        version_kwargs: dict[str, Any] = {}
+        if _INTEGRATION_SENSOR_TAKES_HASS:
+            version_kwargs["hass"] = base.coordinator.hass
+        if _INTEGRATION_SENSOR_TAKES_DEVICE_CLASS:
+            version_kwargs["device_class"] = SensorDeviceClass.ENERGY
         super().__init__(
             **version_kwargs,
             integration_method="left",
-            name=f"{base._device.device_info.name} {base.title().replace(f'{const.POWER}', f' {const.ENERGY}')}",
+            name=self._energy_name(base),
             round_digits=4,
             source_entity=base.entity_id,
             unique_id=f"{base._attr_unique_id}_energy",
@@ -958,7 +976,60 @@ class IntegralEnergySensorEntity(IntegrationSensor):
             max_sub_interval=timedelta(seconds=60),
         )
         self.device_info = base.device_info
+        self._base = base
         self._attr_entity_registry_enabled_default = enabled_default and base.enabled_default
+        # Optional per-device throttle (seconds; 0 = off). The integral still advances on every source
+        # update; only the reported total is held back, so the recorder stores at most one row per
+        # interval instead of one per MQTT frame. Energy is never dropped: each reported value is the
+        # full running total, and the restore data below always carries the live integral.
+        self._report_interval = base._device.device_data.options.energy_update_interval
+        self._reported_value: Decimal | None = None
+        self._reported_at = 0.0
+
+    def _integral_value(self) -> Decimal | None:
+        return super().native_value
+
+    @property
+    @override
+    def native_value(self) -> Decimal | None:
+        value = self._integral_value()
+        if self._report_interval <= 0 or value is None:
+            return value
+        now = time.monotonic()
+        if self._reported_value is None or now - self._reported_at >= self._report_interval:
+            self._reported_value, self._reported_at = value, now
+        return self._reported_value
+
+    @property
+    @override
+    def extra_restore_state_data(self) -> IntegrationSensorExtraStoredData:
+        # Persist the live integral, not the held-back reported value, so a restart loses nothing.
+        # The parent reads native_value, which would advance the throttle without a state write.
+        held = self._reported_value, self._reported_at
+        data = super().extra_restore_state_data
+        self._reported_value, self._reported_at = held
+        data.native_value = self._integral_value()
+        return data
+
+    @staticmethod
+    def _energy_name(base: WattsSensorEntity) -> str:
+        # "X Power" -> "X Energy". Only the trailing word: a label like "Power I/O Port Input
+        # Power" or a circuit named "Range Hood Power Test" keeps its inner "Power". Titles that
+        # don't end in it ("AC Output Power L1") keep the plain word swap.
+        title = base.title()
+        suffix = f" {const.POWER}"
+        if title.endswith(suffix):
+            title = title.removesuffix(suffix) + f" {const.ENERGY}"
+        else:
+            title = title.replace(const.POWER, const.ENERGY)
+        return f"{base._device.device_info.name} {title}"
+
+    @property
+    @override
+    def name(self) -> str:
+        # Derived from the source on every state write, so a source whose title can change at
+        # runtime (e.g. an app-side circuit rename) renames its energy sensor too.
+        return self._energy_name(self._base)
 
 
 class SolarPowerSensorEntity(WattsSensorEntity):
