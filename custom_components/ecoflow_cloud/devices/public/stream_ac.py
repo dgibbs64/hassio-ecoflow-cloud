@@ -1,7 +1,7 @@
 import asyncio
 import logging
 from collections.abc import Callable
-from datetime import datetime, timedelta, timezone as _timezone
+from datetime import datetime, timedelta, UTC
 from typing import Any, Final
 
 from homeassistant.components.number import NumberEntity
@@ -54,7 +54,7 @@ HIST_CODE_BATTERY = "BK621-App-HOME-SOC-ENERGY-FLOW-battery-prop_bar-NOTDISTINGU
 DEFAULT_STREAM_AC_HISTORY_PERIOD_SEC = 900
 
 # Magic date for EcoFlow business start (used for cumulative queries)
-ECOFLOW_BUSINESS_START = datetime(2017, 5, 1, 0, 0, 0, tzinfo=_timezone.utc)
+ECOFLOW_BUSINESS_START = datetime(2017, 5, 1, 0, 0, 0, tzinfo=UTC)
 
 HISTORY_METRIC_BASE_KEYS: Final[tuple[str, ...]] = (
     "history.energyIndependenceToday",
@@ -81,7 +81,7 @@ _LOGGER = logging.getLogger(__name__)
 
 
 def _utcnow() -> datetime:
-    return datetime.now(_timezone.utc)
+    return datetime.now(UTC)
 
 
 class StreamACHistoryUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
@@ -91,7 +91,7 @@ class StreamACHistoryUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self,
         hass: HomeAssistant,
         client: EcoflowApiClient,
-        device: "StreamAC",
+        device: StreamAC,
         update_interval_seconds: int = DEFAULT_STREAM_AC_HISTORY_PERIOD_SEC,
     ) -> None:
         super().__init__(
@@ -392,8 +392,8 @@ class StreamACMonetarySensorEntity(BaseSensorEntity):
 class StreamAC(BaseDevice):
     """StreamAC device with real-time MQTT sensors and periodic historical data."""
 
-    history_coordinator: "StreamACHistoryUpdateCoordinator | None" = None
-    _history_unsub: "Callable[[], None] | None" = None
+    history_coordinator: StreamACHistoryUpdateCoordinator | None = None
+    _history_unsub: Callable[[], None] | None = None
 
     async def async_cleanup(self) -> None:
         """Cancel background tasks on device unload."""

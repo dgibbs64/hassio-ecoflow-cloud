@@ -167,7 +167,7 @@ def _canonicalize_product_name(product_name: str) -> str:
         return name
 
     # Case-insensitive exact match fallback.
-    for known in device_by_product.keys():
+    for known in device_by_product:
         if known.casefold() == lowered:
             return known
 
