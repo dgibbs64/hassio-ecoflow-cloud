@@ -28,6 +28,7 @@ from custom_components.ecoflow_cloud.sensor import (
     MilliVoltSensorEntity,
     OutWattsSensorEntity,
     RemainSensorEntity,
+    ResettingInEnergySolarSensorEntity,
     StateOfHealthSensorEntity,
     StatusSensorEntity,
     StoredEnergyFromSocSensorEntity,
@@ -769,7 +770,7 @@ class StreamAC(BaseDevice):
             .attr("history.solarEnergySavingsCumulative.endTime", "End Time", "")
             .attr("history.solarEnergySavingsUnit", "Currency Unit", "")
             .attr("history.mainSn", "Main Device SN", ""),
-            EnergySensorEntity(client, self, "history.solarGeneratedToday", const.STREAM_HISTORY_SOLAR_GENERATED_TODAY)
+            ResettingInEnergySolarSensorEntity(client, self, "history.solarGeneratedToday", const.STREAM_HISTORY_SOLAR_GENERATED_TODAY)
             .with_icon("mdi:solar-power")
             .with_unit_of_measurement("Wh")
             .with_state_class(SensorStateClass.TOTAL)
