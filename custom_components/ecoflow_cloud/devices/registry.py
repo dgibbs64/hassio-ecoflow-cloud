@@ -9,6 +9,7 @@ from custom_components.ecoflow_cloud.devices.internal import (
     delta2_max as internal_delta2_max,
     delta3 as internal_delta3,
     delta3_1500 as internal_delta3_1500,
+    delta3_plus as internal_delta3_plus,
     delta_max as internal_delta_max,
     delta_mini as internal_delta_mini,
     delta_pro as internal_delta_pro,
@@ -27,8 +28,10 @@ from custom_components.ecoflow_cloud.devices.internal import (
     river_pro as internal_river_pro,
     smart_home_panel_3 as internal_smart_home_panel_3,
     smart_meter as internal_smart_meter,
+    smart_generator as internal_smart_generator,
     smart_plug as internal_smart_plug,
     stream_ac as internal_stream_ac,
+    stream_ac_5000 as internal_stream_ac_5000,
     stream_microinverter as internal_stream_microinverter,
     wave2 as internal_wave2,
     wave3 as internal_wave3,
@@ -62,17 +65,19 @@ devices: OrderedDict[str, Type[BaseDevice]] = OrderedDict[str, Type[BaseDevice]]
         "ALTERNATOR": internal_alternator.Alternator,
         "DELTA_2": internal_delta2.Delta2,
         "DELTA_3": internal_delta3.Delta3,
+        "DELTA_3_PLUS": internal_delta3_plus.Delta3Plus,
         "DELTA_3_1500": internal_delta3_1500.Delta31500,
         "DELTA_3_MAX_PLUS": internal_delta3.Delta3,
         "RIVER_2": internal_river2.River2,
         "RIVER_2_MAX": internal_river2_max.River2Max,
         "RIVER_2_PRO": internal_river2_pro.River2Pro,
         "RIVER_3": internal_river3.River3,
+        "RIVER_3_PLUS": internal_river3.River3,
         "DELTA_PRO": internal_delta_pro.DeltaPro,
         "DELTA_PRO_3": internal_delta_pro_3.DeltaPro3,
         "DELTA_PRO_ULTRA_X": internal_delta_pro_ultra_x.DeltaProUltraX,
         "SMART_HOME_PANEL_3": internal_smart_home_panel_3.SmartHomePanel3,
-        # Ocean Pro is two devices on two MQTT streams; the user selects the
+        # OCEAN Pro is two devices on two MQTT streams; the user selects the
         # matching type per serial number in the manual (app-API) flow.
         "OCEAN_SMART_PANEL": internal_ocean_pro.OceanPanel,      # HR61 — circuits
         "OCEAN_PRO": internal_ocean_pro.OceanProInverter,        # HR51 — solar/battery
@@ -89,7 +94,11 @@ devices: OrderedDict[str, Type[BaseDevice]] = OrderedDict[str, Type[BaseDevice]]
         "WAVE_3": internal_wave3.Wave3,
         "SMART_METER": internal_smart_meter.SmartMeter,
         "SMART_PLUG": internal_smart_plug.SmartPlug,
+        "SMART_GENERATOR": internal_smart_generator.SmartGenerator,
         "STREAM_AC": internal_stream_ac.StreamAC,
+        # Distinct telemetry schema from the rest of the Stream family -- see
+        # devices/internal/stream_ac_5000.py. Not an alias of STREAM_AC.
+        "STREAM_AC_5000": internal_stream_ac_5000.StreamAC5000,
         "STREAM_PRO": internal_stream_ac.StreamAC,
         "STREAM_ULTRA": internal_stream_ac.StreamAC,
         "STREAM_ULTRA_X": internal_stream_ac.StreamAC,

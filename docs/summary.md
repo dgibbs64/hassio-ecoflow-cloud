@@ -47,13 +47,13 @@
 - State of Health
 - Battery Level
 - Battery Charging State
-- Total In Power (energy:  _[Device Name]_ Total In  Energy)
-- Total Out Power (energy:  _[Device Name]_ Total Out  Energy)
-- AC In Power (energy:  _[Device Name]_ AC In  Energy)
-- AC Out Power (energy:  _[Device Name]_ AC Out  Energy)
+- Total In Power (energy:  _[Device Name]_ Total In Energy)
+- Total Out Power (energy:  _[Device Name]_ Total Out Energy)
+- AC In Power (energy:  _[Device Name]_ AC In Energy)
+- AC Out Power (energy:  _[Device Name]_ AC Out Energy)
 - AC In Volts
 - AC Out Volts
-- Solar In Power (energy:  _[Device Name]_ Solar In  Energy)
+- Solar In Power (energy:  _[Device Name]_ Solar In Energy)
 - DC Out Power
 - Type-C (1) Out Power
 - Type-C (2) Out Power
@@ -126,8 +126,8 @@
 - State of Health
 - Battery Level
 - Battery Charging State
-- Total In Power (energy:  _[Device Name]_ Total In  Energy)
-- Total Out Power (energy:  _[Device Name]_ Total Out  Energy)
+- Total In Power (energy:  _[Device Name]_ Total In Energy)
+- Total Out Power (energy:  _[Device Name]_ Total Out Energy)
 - Solar In Power
 - Solar In Current
 - AC In Power
@@ -180,6 +180,75 @@
 
 </p></details>
 
+<details><summary> DELTA_3_PLUS <i>(sensors: 36, switches: 8, sliders: 5, selects: 7)</i> </summary>
+<p>
+
+*Sensors*
+- Main Battery Level
+- Main Design Capacity  _(disabled)_
+- Main Full Capacity  _(disabled)_
+- Main Remain Capacity  _(disabled)_
+- State of Health
+- Battery Level
+- Battery Charging State
+- Total In Power (energy:  _[Device Name]_ Total In Energy)
+- Total Out Power (energy:  _[Device Name]_ Total Out Energy)
+- Solar In Power
+- Solar In Current
+- AC In Power
+- AC Out Power
+- AC In Volts
+- AC Out Volts
+- DC Out Power
+- Type-C (1) Out Power
+- USB QC (1) Out Power
+- USB QC (2) Out Power
+- Charge Remaining Time
+- Discharge Remaining Time
+- Remaining Time
+- PCS DC Temperature
+- PCS AC Temperature
+- Battery Temperature
+- Max Cell Temperature  _(disabled)_
+- Battery Volts  _(disabled)_
+- Min Cell Volts  _(disabled)_
+- Max Cell Volts  _(disabled)_
+- Cycles
+- Solar In Energy
+- Status
+- Solar Input Power (MPPT 2)
+- Solar Input Voltage (MPPT 2)
+- Solar Input Current (MPPT 2)
+- Solar PV Temperature (MPPT 2)
+
+*Switches*
+- Beeper
+- AC Enabled
+- X-Boost Enabled
+- DC (12V) Enabled
+- USB Enabled
+- AC Always On
+- Backup Reserve Enabled
+- Grid Bypass
+
+*Sliders (numbers)*
+- Max Charge Level
+- Min Discharge Level
+- AC Charging Power
+- Backup Reserve Level
+- Backup Reserve SOC
+
+*Selects*
+- DC (12V) Charge Current
+- Energy Strategy
+- AC Charging Mode
+- Screen Timeout
+- Unit Timeout
+- AC Timeout
+- DC (12V) Timeout
+
+</p></details>
+
 <details><summary> DELTA_3_1500 <i>(sensors: 44, switches: 9, sliders: 4, selects: 5)</i> </summary>
 <p>
 
@@ -191,13 +260,13 @@
 - State of Health
 - Battery Level
 - Battery Charging State
-- Total In Power (energy:  _[Device Name]_ Total In  Energy)
-- Total Out Power (energy:  _[Device Name]_ Total Out  Energy)
-- AC In Power (energy:  _[Device Name]_ AC In  Energy)
-- AC Out Power (energy:  _[Device Name]_ AC Out  Energy)
+- Total In Power (energy:  _[Device Name]_ Total In Energy)
+- Total Out Power (energy:  _[Device Name]_ Total Out Energy)
+- AC In Power (energy:  _[Device Name]_ AC In Energy)
+- AC Out Power (energy:  _[Device Name]_ AC Out Energy)
 - AC In Volts
 - AC Out Volts
-- Solar In Power (energy:  _[Device Name]_ Solar In  Energy)
+- Solar In Power (energy:  _[Device Name]_ Solar In Energy)
 - DC Out Power
 - Type-C (1) Out Power
 - USB QC (1) Out Power
@@ -266,8 +335,8 @@
 - State of Health
 - Battery Level
 - Battery Charging State
-- Total In Power (energy:  _[Device Name]_ Total In  Energy)
-- Total Out Power (energy:  _[Device Name]_ Total Out  Energy)
+- Total In Power (energy:  _[Device Name]_ Total In Energy)
+- Total Out Power (energy:  _[Device Name]_ Total Out Energy)
 - Solar In Power
 - Solar In Current
 - AC In Power
@@ -320,27 +389,31 @@
 
 </p></details>
 
-<details><summary> RIVER_2 <i>(sensors: 34, switches: 5, sliders: 4, selects: 5)</i> </summary>
+<details><summary> RIVER_2 <i>(sensors: 43, binary_sensors: 1, switches: 9, sliders: 5, selects: 5)</i> </summary>
 <p>
 
 *Sensors*
 - Main Battery Level
+- Main Battery Level  _(disabled)_
 - Main Design Capacity  _(disabled)_
 - Main Full Capacity  _(disabled)_
+- Main Full Capacity  _(disabled)_
+- Main Remain Capacity  _(disabled)_
 - Main Remain Capacity  _(disabled)_
 - State of Health
 - Battery Level
+- Battery Level  _(disabled)_
 - Battery Charging State
-- Total In Power (energy:  _[Device Name]_ Total In  Energy)
-- Total Out Power (energy:  _[Device Name]_ Total Out  Energy)
+- Total In Power (energy:  _[Device Name]_ Total In Energy)
+- Total Out Power (energy:  _[Device Name]_ Total Out Energy)
 - Solar In Current
 - Solar In Voltage
-- AC In Power (energy:  _[Device Name]_ AC In  Energy)
-- AC Out Power (energy:  _[Device Name]_ AC Out  Energy)
+- AC In Power (energy:  _[Device Name]_ AC In Energy)
+- AC Out Power (energy:  _[Device Name]_ AC Out Energy)
 - AC In Volts
 - AC Out Volts
 - Type-C In Power
-- Solar In Power (energy:  _[Device Name]_ Solar In  Energy)
+- Solar In Power (energy:  _[Device Name]_ Solar In Energy)
 - DC Out Power
 - Type-C Out Power
 - USB Out Power
@@ -351,22 +424,35 @@
 - Remaining Time
 - Inv Out Temperature
 - Cycles
+- Cycles  _(disabled)_
 - Battery Temperature
+- Battery Temperature  _(disabled)_
 - Min Cell Temperature  _(disabled)_
 - Max Cell Temperature  _(disabled)_
 - Battery Volts  _(disabled)_
+- Battery Volts  _(disabled)_
 - Min Cell Volts  _(disabled)_
+- Min Cell Volts  _(disabled)_
+- Max Cell Volts  _(disabled)_
 - Max Cell Volts  _(disabled)_
 - Status
 
+*Binary sensors*
+- AC Slow Charging  _(disabled)_
+
 *Switches*
 - AC Enabled
+- AC Enabled
+- AC Always On
 - AC Always On
 - X-Boost Enabled
+- X-Boost Enabled
+- DC (12V) Enabled
 - DC (12V) Enabled
 - Backup Reserve Enabled
 
 *Sliders (numbers)*
+- Max Charge Level
 - Max Charge Level
 - Min Discharge Level
 - AC Charging Power
@@ -392,16 +478,16 @@
 - State of Health
 - Battery Level
 - Battery Charging State
-- Total In Power (energy:  _[Device Name]_ Total In  Energy)
-- Total Out Power (energy:  _[Device Name]_ Total Out  Energy)
+- Total In Power (energy:  _[Device Name]_ Total In Energy)
+- Total Out Power (energy:  _[Device Name]_ Total Out Energy)
 - Solar In Current
 - Solar In Voltage
-- AC In Power (energy:  _[Device Name]_ AC In  Energy)
-- AC Out Power (energy:  _[Device Name]_ AC Out  Energy)
+- AC In Power (energy:  _[Device Name]_ AC In Energy)
+- AC Out Power (energy:  _[Device Name]_ AC Out Energy)
 - AC In Volts
 - AC Out Volts
 - Type-C In Power
-- Solar In Power (energy:  _[Device Name]_ Solar In  Energy)
+- Solar In Power (energy:  _[Device Name]_ Solar In Energy)
 - DC Out Power
 - Type-C Out Power
 - USB Out Power
@@ -453,16 +539,16 @@
 - State of Health
 - Battery Level
 - Battery Charging State
-- Total In Power (energy:  _[Device Name]_ Total In  Energy)
-- Total Out Power (energy:  _[Device Name]_ Total Out  Energy)
-- AC In Power (energy:  _[Device Name]_ AC In  Energy)
-- AC Out Power (energy:  _[Device Name]_ AC Out  Energy)
+- Total In Power (energy:  _[Device Name]_ Total In Energy)
+- Total Out Power (energy:  _[Device Name]_ Total Out Energy)
+- AC In Power (energy:  _[Device Name]_ AC In Energy)
+- AC Out Power (energy:  _[Device Name]_ AC Out Energy)
 - AC In Volts
 - AC Out Volts
 - Type-C In Power
 - Solar In Current
 - Solar In Voltage
-- Solar In Power (energy:  _[Device Name]_ Solar In  Energy)
+- Solar In Power (energy:  _[Device Name]_ Solar In Energy)
 - DC Out Power
 - Type-C Out Power
 - USB Out Power
@@ -502,7 +588,7 @@
 
 </p></details>
 
-<details><summary> RIVER_3 <i>(sensors: 36, switches: 6, sliders: 4, selects: 5)</i> </summary>
+<details><summary> RIVER_3 <i>(sensors: 52, switches: 6, sliders: 4, selects: 6)</i> </summary>
 <p>
 
 *Sensors*
@@ -513,8 +599,8 @@
 - State of Health
 - Battery Level
 - Battery Charging State
-- Total In Power (energy:  _[Device Name]_ Total In  Energy)
-- Total Out Power (energy:  _[Device Name]_ Total Out  Energy)
+- Total In Power (energy:  _[Device Name]_ Total In Energy)
+- Total Out Power (energy:  _[Device Name]_ Total Out Energy)
 - Solar In Power
 - Solar In Current
 - AC In Power
@@ -541,6 +627,22 @@
 - DC 12V Output Energy  _(disabled)_
 - Type-C Output Energy  _(disabled)_
 - USB-A Output Energy  _(disabled)_
+- Calendar State of Health
+- Cycle State of Health
+- Cell Voltage Min
+- Cell Voltage Max
+- Cell Voltage Difference
+- Battery Pack Volts  _(disabled)_
+- AC Out Volts
+- AC Out Frequency
+- AC Output Power Limit  _(disabled)_
+- Quiet Charging Power  _(disabled)_
+- Ambient Temperature
+- BMS MOSFET Temperature  _(disabled)_
+- Fan Level
+- Battery Full Capacity  _(disabled)_
+- Battery Remaining Capacity  _(disabled)_
+- Error Code
 - Status
 
 *Switches*
@@ -563,6 +665,88 @@
 - Screen Timeout
 - Unit Timeout
 - AC Timeout
+- LED Mode
+
+</p></details>
+
+<details><summary> RIVER_3_PLUS <i>(sensors: 52, switches: 6, sliders: 4, selects: 6)</i> </summary>
+<p>
+
+*Sensors*
+- Main Battery Level
+- Main Design Capacity  _(disabled)_
+- Main Full Capacity  _(disabled)_
+- Main Remain Capacity  _(disabled)_
+- State of Health
+- Battery Level
+- Battery Charging State
+- Total In Power (energy:  _[Device Name]_ Total In Energy)
+- Total Out Power (energy:  _[Device Name]_ Total Out Energy)
+- Solar In Power
+- Solar In Current
+- AC In Power
+- AC Out Power
+- AC In Volts
+- DC Out Power
+- Type-C (1) Out Power
+- USB QC (1) Out Power
+- USB QC (2) Out Power
+- Charge Remaining Time
+- Discharge Remaining Time
+- Remaining Time
+- PCS DC Temperature
+- PCS AC Temperature
+- Battery Temperature
+- Max Cell Temperature  _(disabled)_
+- Battery Volts  _(disabled)_
+- Min Cell Volts  _(disabled)_
+- Max Cell Volts  _(disabled)_
+- Cycles
+- AC Output Energy
+- AC Input Energy
+- Solar In Energy
+- DC 12V Output Energy  _(disabled)_
+- Type-C Output Energy  _(disabled)_
+- USB-A Output Energy  _(disabled)_
+- Calendar State of Health
+- Cycle State of Health
+- Cell Voltage Min
+- Cell Voltage Max
+- Cell Voltage Difference
+- Battery Pack Volts  _(disabled)_
+- AC Out Volts
+- AC Out Frequency
+- AC Output Power Limit  _(disabled)_
+- Quiet Charging Power  _(disabled)_
+- Ambient Temperature
+- BMS MOSFET Temperature  _(disabled)_
+- Fan Level
+- Battery Full Capacity  _(disabled)_
+- Battery Remaining Capacity  _(disabled)_
+- Error Code
+- Status
+
+*Switches*
+- Beeper
+- AC Enabled
+- X-Boost Enabled
+- DC (12V) Enabled
+- AC Always On
+- Backup Reserve Enabled
+
+*Sliders (numbers)*
+- Max Charge Level
+- Min Discharge Level
+- AC Charging Power
+- Backup Reserve Level
+
+*Selects*
+- DC (12V) Charge Current
+- DC Mode
+- Screen Timeout
+- Unit Timeout
+- AC Timeout
+- LED Mode
 
 </p></details>
 
@@ -666,7 +850,7 @@
 
 </p></details>
 
-<details><summary> DELTA_PRO_3 <i>(sensors: 47, switches: 8, sliders: 3, selects: 4)</i> </summary>
+<details><summary> DELTA_PRO_3 <i>(sensors: 47, switches: 8, sliders: 4, selects: 4)</i> </summary>
 <p>
 
 *Sensors*
@@ -732,6 +916,7 @@
 - Max Charge Level
 - Min Discharge Level
 - AC Charging Power
+- Backup Reserve Level
 
 *Selects*
 - Screen Timeout
@@ -746,8 +931,8 @@
 
 *Sensors*
 - Battery Level
-- Total In Power (energy:  _[Device Name]_ Total In  Energy)
-- Total Out Power (energy:  _[Device Name]_ Total Out  Energy)
+- Total In Power (energy:  _[Device Name]_ Total In Energy)
+- Total Out Power (energy:  _[Device Name]_ Total Out Energy)
 - Charge Remaining Time
 - Discharge Remaining Time
 - Status
@@ -816,13 +1001,13 @@
 
 </p></details>
 
-<details><summary> SMART_HOME_PANEL_3 <i>(sensors: 107)</i> </summary>
+<details><summary> SMART_HOME_PANEL_3 <i>(sensors: 113, binary_sensors: 4)</i> </summary>
 <p>
 
 *Sensors*
 - Battery Level
-- Home Load Power (energy:  _[Device Name]_ Home Load  Energy)
-- Grid Power (energy:  _[Device Name]_ Grid  Energy)
+- Home Load Power (energy:  _[Device Name]_ Home Load Energy)
+- Grid Power (energy:  _[Device Name]_ Grid Energy)
 - Storage Output Power
 - Status
 - Grid L1 Power  _(disabled)_
@@ -831,258 +1016,349 @@
 - Grid L2 Voltage  _(disabled)_
 - Grid L1 Current  _(disabled)_
 - Grid L2 Current  _(disabled)_
-- Circuit 1 Power (energy:  _[Device Name]_ Circuit 1  Energy)
+- Backup Reserve
+- Charge Limit
+- Nice to Have Threshold  _(disabled)_
+- Battery Charging State
+- Operating Mode
+- Charge Power Limit  _(disabled)_
+- Circuit 1 Power (energy:  _[Device Name]_ Circuit 1 Energy)
 - Circuit 1 Voltage  _(disabled)_
 - Circuit 1 Current  _(disabled)_
-- Circuit 2 Power (energy:  _[Device Name]_ Circuit 2  Energy)
+- Circuit 2 Power (energy:  _[Device Name]_ Circuit 2 Energy)
 - Circuit 2 Voltage  _(disabled)_
 - Circuit 2 Current  _(disabled)_
-- Circuit 3 Power (energy:  _[Device Name]_ Circuit 3  Energy)
+- Circuit 3 Power (energy:  _[Device Name]_ Circuit 3 Energy)
 - Circuit 3 Voltage  _(disabled)_
 - Circuit 3 Current  _(disabled)_
-- Circuit 4 Power (energy:  _[Device Name]_ Circuit 4  Energy)
+- Circuit 4 Power (energy:  _[Device Name]_ Circuit 4 Energy)
 - Circuit 4 Voltage  _(disabled)_
 - Circuit 4 Current  _(disabled)_
-- Circuit 5 Power (energy:  _[Device Name]_ Circuit 5  Energy)
+- Circuit 5 Power (energy:  _[Device Name]_ Circuit 5 Energy)
 - Circuit 5 Voltage  _(disabled)_
 - Circuit 5 Current  _(disabled)_
-- Circuit 6 Power (energy:  _[Device Name]_ Circuit 6  Energy)
+- Circuit 6 Power (energy:  _[Device Name]_ Circuit 6 Energy)
 - Circuit 6 Voltage  _(disabled)_
 - Circuit 6 Current  _(disabled)_
-- Circuit 7 Power (energy:  _[Device Name]_ Circuit 7  Energy)
+- Circuit 7 Power (energy:  _[Device Name]_ Circuit 7 Energy)
 - Circuit 7 Voltage  _(disabled)_
 - Circuit 7 Current  _(disabled)_
-- Circuit 8 Power (energy:  _[Device Name]_ Circuit 8  Energy)
+- Circuit 8 Power (energy:  _[Device Name]_ Circuit 8 Energy)
 - Circuit 8 Voltage  _(disabled)_
 - Circuit 8 Current  _(disabled)_
-- Circuit 9 Power (energy:  _[Device Name]_ Circuit 9  Energy)
+- Circuit 9 Power (energy:  _[Device Name]_ Circuit 9 Energy)
 - Circuit 9 Voltage  _(disabled)_
 - Circuit 9 Current  _(disabled)_
-- Circuit 10 Power (energy:  _[Device Name]_ Circuit 10  Energy)
+- Circuit 10 Power (energy:  _[Device Name]_ Circuit 10 Energy)
 - Circuit 10 Voltage  _(disabled)_
 - Circuit 10 Current  _(disabled)_
-- Circuit 11 Power (energy:  _[Device Name]_ Circuit 11  Energy)
+- Circuit 11 Power (energy:  _[Device Name]_ Circuit 11 Energy)
 - Circuit 11 Voltage  _(disabled)_
 - Circuit 11 Current  _(disabled)_
-- Circuit 12 Power (energy:  _[Device Name]_ Circuit 12  Energy)
+- Circuit 12 Power (energy:  _[Device Name]_ Circuit 12 Energy)
 - Circuit 12 Voltage  _(disabled)_
 - Circuit 12 Current  _(disabled)_
-- Circuit 13 Power (energy:  _[Device Name]_ Circuit 13  Energy)
+- Circuit 13 Power (energy:  _[Device Name]_ Circuit 13 Energy)
 - Circuit 13 Voltage  _(disabled)_
 - Circuit 13 Current  _(disabled)_
-- Circuit 14 Power (energy:  _[Device Name]_ Circuit 14  Energy)
+- Circuit 14 Power (energy:  _[Device Name]_ Circuit 14 Energy)
 - Circuit 14 Voltage  _(disabled)_
 - Circuit 14 Current  _(disabled)_
-- Circuit 15 Power (energy:  _[Device Name]_ Circuit 15  Energy)
+- Circuit 15 Power (energy:  _[Device Name]_ Circuit 15 Energy)
 - Circuit 15 Voltage  _(disabled)_
 - Circuit 15 Current  _(disabled)_
-- Circuit 16 Power (energy:  _[Device Name]_ Circuit 16  Energy)
+- Circuit 16 Power (energy:  _[Device Name]_ Circuit 16 Energy)
 - Circuit 16 Voltage  _(disabled)_
 - Circuit 16 Current  _(disabled)_
-- Circuit 17 Power (energy:  _[Device Name]_ Circuit 17  Energy)
+- Circuit 17 Power (energy:  _[Device Name]_ Circuit 17 Energy)
 - Circuit 17 Voltage  _(disabled)_
 - Circuit 17 Current  _(disabled)_
-- Circuit 18 Power (energy:  _[Device Name]_ Circuit 18  Energy)
+- Circuit 18 Power (energy:  _[Device Name]_ Circuit 18 Energy)
 - Circuit 18 Voltage  _(disabled)_
 - Circuit 18 Current  _(disabled)_
-- Circuit 19 Power (energy:  _[Device Name]_ Circuit 19  Energy)
+- Circuit 19 Power (energy:  _[Device Name]_ Circuit 19 Energy)
 - Circuit 19 Voltage  _(disabled)_
 - Circuit 19 Current  _(disabled)_
-- Circuit 20 Power (energy:  _[Device Name]_ Circuit 20  Energy)
+- Circuit 20 Power (energy:  _[Device Name]_ Circuit 20 Energy)
 - Circuit 20 Voltage  _(disabled)_
 - Circuit 20 Current  _(disabled)_
-- Circuit 21 Power (energy:  _[Device Name]_ Circuit 21  Energy)
+- Circuit 21 Power (energy:  _[Device Name]_ Circuit 21 Energy)
 - Circuit 21 Voltage  _(disabled)_
 - Circuit 21 Current  _(disabled)_
-- Circuit 22 Power (energy:  _[Device Name]_ Circuit 22  Energy)
+- Circuit 22 Power (energy:  _[Device Name]_ Circuit 22 Energy)
 - Circuit 22 Voltage  _(disabled)_
 - Circuit 22 Current  _(disabled)_
-- Circuit 23 Power (energy:  _[Device Name]_ Circuit 23  Energy)
+- Circuit 23 Power (energy:  _[Device Name]_ Circuit 23 Energy)
 - Circuit 23 Voltage  _(disabled)_
 - Circuit 23 Current  _(disabled)_
-- Circuit 24 Power (energy:  _[Device Name]_ Circuit 24  Energy)
+- Circuit 24 Power (energy:  _[Device Name]_ Circuit 24 Energy)
 - Circuit 24 Voltage  _(disabled)_
 - Circuit 24 Current  _(disabled)_
-- Circuit 25 Power (energy:  _[Device Name]_ Circuit 25  Energy)
+- Circuit 25 Power (energy:  _[Device Name]_ Circuit 25 Energy)
 - Circuit 25 Voltage  _(disabled)_
 - Circuit 25 Current  _(disabled)_
-- Circuit 26 Power (energy:  _[Device Name]_ Circuit 26  Energy)
+- Circuit 26 Power (energy:  _[Device Name]_ Circuit 26 Energy)
 - Circuit 26 Voltage  _(disabled)_
 - Circuit 26 Current  _(disabled)_
-- Circuit 27 Power (energy:  _[Device Name]_ Circuit 27  Energy)
+- Circuit 27 Power (energy:  _[Device Name]_ Circuit 27 Energy)
 - Circuit 27 Voltage  _(disabled)_
 - Circuit 27 Current  _(disabled)_
-- Circuit 28 Power (energy:  _[Device Name]_ Circuit 28  Energy)
+- Circuit 28 Power (energy:  _[Device Name]_ Circuit 28 Energy)
 - Circuit 28 Voltage  _(disabled)_
 - Circuit 28 Current  _(disabled)_
-- Circuit 29 Power (energy:  _[Device Name]_ Circuit 29  Energy)
+- Circuit 29 Power (energy:  _[Device Name]_ Circuit 29 Energy)
 - Circuit 29 Voltage  _(disabled)_
 - Circuit 29 Current  _(disabled)_
-- Circuit 30 Power (energy:  _[Device Name]_ Circuit 30  Energy)
+- Circuit 30 Power (energy:  _[Device Name]_ Circuit 30 Energy)
 - Circuit 30 Voltage  _(disabled)_
 - Circuit 30 Current  _(disabled)_
-- Circuit 31 Power (energy:  _[Device Name]_ Circuit 31  Energy)
+- Circuit 31 Power (energy:  _[Device Name]_ Circuit 31 Energy)
 - Circuit 31 Voltage  _(disabled)_
 - Circuit 31 Current  _(disabled)_
-- Circuit 32 Power (energy:  _[Device Name]_ Circuit 32  Energy)
+- Circuit 32 Power (energy:  _[Device Name]_ Circuit 32 Energy)
 - Circuit 32 Voltage  _(disabled)_
 - Circuit 32 Current  _(disabled)_
+
+*Binary sensors*
+- Grid
+- Grid Energized
+- EPS Mode  _(disabled)_
+- Storm Guard  _(disabled)_
 
 </p></details>
 
-<details><summary> OCEAN_SMART_PANEL <i>(sensors: 131)</i> </summary>
+<details><summary> OCEAN_SMART_PANEL <i>(sensors: 143, binary_sensors: 4)</i> </summary>
 <p>
 
 *Sensors*
 - Battery Level
-- Home Load Power (energy:  _[Device Name]_ Home Load  Energy)
-- Grid Power (energy:  _[Device Name]_ Grid  Energy)
+- Home Load Power (energy:  _[Device Name]_ Home Load Energy)
 - Storage Output Power
-- Status
 - Grid L1 Power  _(disabled)_
 - Grid L2 Power  _(disabled)_
 - Grid L1 Voltage  _(disabled)_
 - Grid L2 Voltage  _(disabled)_
 - Grid L1 Current  _(disabled)_
 - Grid L2 Current  _(disabled)_
-- Circuit 1 Power (energy:  _[Device Name]_ Circuit 1  Energy)
+- Backup Reserve
+- Charge Limit
+- Nice to Have Threshold  _(disabled)_
+- Battery Charging State
+- Operating Mode
+- Charge Power Limit  _(disabled)_
+- Circuit 1 Power (energy:  _[Device Name]_ Circuit 1 Energy)
 - Circuit 1 Voltage  _(disabled)_
 - Circuit 1 Current  _(disabled)_
-- Circuit 2 Power (energy:  _[Device Name]_ Circuit 2  Energy)
+- Circuit 2 Power (energy:  _[Device Name]_ Circuit 2 Energy)
 - Circuit 2 Voltage  _(disabled)_
 - Circuit 2 Current  _(disabled)_
-- Circuit 3 Power (energy:  _[Device Name]_ Circuit 3  Energy)
+- Circuit 3 Power (energy:  _[Device Name]_ Circuit 3 Energy)
 - Circuit 3 Voltage  _(disabled)_
 - Circuit 3 Current  _(disabled)_
-- Circuit 4 Power (energy:  _[Device Name]_ Circuit 4  Energy)
+- Circuit 4 Power (energy:  _[Device Name]_ Circuit 4 Energy)
 - Circuit 4 Voltage  _(disabled)_
 - Circuit 4 Current  _(disabled)_
-- Circuit 5 Power (energy:  _[Device Name]_ Circuit 5  Energy)
+- Circuit 5 Power (energy:  _[Device Name]_ Circuit 5 Energy)
 - Circuit 5 Voltage  _(disabled)_
 - Circuit 5 Current  _(disabled)_
-- Circuit 6 Power (energy:  _[Device Name]_ Circuit 6  Energy)
+- Circuit 6 Power (energy:  _[Device Name]_ Circuit 6 Energy)
 - Circuit 6 Voltage  _(disabled)_
 - Circuit 6 Current  _(disabled)_
-- Circuit 7 Power (energy:  _[Device Name]_ Circuit 7  Energy)
+- Circuit 7 Power (energy:  _[Device Name]_ Circuit 7 Energy)
 - Circuit 7 Voltage  _(disabled)_
 - Circuit 7 Current  _(disabled)_
-- Circuit 8 Power (energy:  _[Device Name]_ Circuit 8  Energy)
+- Circuit 8 Power (energy:  _[Device Name]_ Circuit 8 Energy)
 - Circuit 8 Voltage  _(disabled)_
 - Circuit 8 Current  _(disabled)_
-- Circuit 9 Power (energy:  _[Device Name]_ Circuit 9  Energy)
+- Circuit 9 Power (energy:  _[Device Name]_ Circuit 9 Energy)
 - Circuit 9 Voltage  _(disabled)_
 - Circuit 9 Current  _(disabled)_
-- Circuit 10 Power (energy:  _[Device Name]_ Circuit 10  Energy)
+- Circuit 10 Power (energy:  _[Device Name]_ Circuit 10 Energy)
 - Circuit 10 Voltage  _(disabled)_
 - Circuit 10 Current  _(disabled)_
-- Circuit 11 Power (energy:  _[Device Name]_ Circuit 11  Energy)
+- Circuit 11 Power (energy:  _[Device Name]_ Circuit 11 Energy)
 - Circuit 11 Voltage  _(disabled)_
 - Circuit 11 Current  _(disabled)_
-- Circuit 12 Power (energy:  _[Device Name]_ Circuit 12  Energy)
+- Circuit 12 Power (energy:  _[Device Name]_ Circuit 12 Energy)
 - Circuit 12 Voltage  _(disabled)_
 - Circuit 12 Current  _(disabled)_
-- Circuit 13 Power (energy:  _[Device Name]_ Circuit 13  Energy)
+- Circuit 13 Power (energy:  _[Device Name]_ Circuit 13 Energy)
 - Circuit 13 Voltage  _(disabled)_
 - Circuit 13 Current  _(disabled)_
-- Circuit 14 Power (energy:  _[Device Name]_ Circuit 14  Energy)
+- Circuit 14 Power (energy:  _[Device Name]_ Circuit 14 Energy)
 - Circuit 14 Voltage  _(disabled)_
 - Circuit 14 Current  _(disabled)_
-- Circuit 15 Power (energy:  _[Device Name]_ Circuit 15  Energy)
+- Circuit 15 Power (energy:  _[Device Name]_ Circuit 15 Energy)
 - Circuit 15 Voltage  _(disabled)_
 - Circuit 15 Current  _(disabled)_
-- Circuit 16 Power (energy:  _[Device Name]_ Circuit 16  Energy)
+- Circuit 16 Power (energy:  _[Device Name]_ Circuit 16 Energy)
 - Circuit 16 Voltage  _(disabled)_
 - Circuit 16 Current  _(disabled)_
-- Circuit 17 Power (energy:  _[Device Name]_ Circuit 17  Energy)
+- Circuit 17 Power (energy:  _[Device Name]_ Circuit 17 Energy)
 - Circuit 17 Voltage  _(disabled)_
 - Circuit 17 Current  _(disabled)_
-- Circuit 18 Power (energy:  _[Device Name]_ Circuit 18  Energy)
+- Circuit 18 Power (energy:  _[Device Name]_ Circuit 18 Energy)
 - Circuit 18 Voltage  _(disabled)_
 - Circuit 18 Current  _(disabled)_
-- Circuit 19 Power (energy:  _[Device Name]_ Circuit 19  Energy)
+- Circuit 19 Power (energy:  _[Device Name]_ Circuit 19 Energy)
 - Circuit 19 Voltage  _(disabled)_
 - Circuit 19 Current  _(disabled)_
-- Circuit 20 Power (energy:  _[Device Name]_ Circuit 20  Energy)
+- Circuit 20 Power (energy:  _[Device Name]_ Circuit 20 Energy)
 - Circuit 20 Voltage  _(disabled)_
 - Circuit 20 Current  _(disabled)_
-- Circuit 21 Power (energy:  _[Device Name]_ Circuit 21  Energy)
+- Circuit 21 Power (energy:  _[Device Name]_ Circuit 21 Energy)
 - Circuit 21 Voltage  _(disabled)_
 - Circuit 21 Current  _(disabled)_
-- Circuit 22 Power (energy:  _[Device Name]_ Circuit 22  Energy)
+- Circuit 22 Power (energy:  _[Device Name]_ Circuit 22 Energy)
 - Circuit 22 Voltage  _(disabled)_
 - Circuit 22 Current  _(disabled)_
-- Circuit 23 Power (energy:  _[Device Name]_ Circuit 23  Energy)
+- Circuit 23 Power (energy:  _[Device Name]_ Circuit 23 Energy)
 - Circuit 23 Voltage  _(disabled)_
 - Circuit 23 Current  _(disabled)_
-- Circuit 24 Power (energy:  _[Device Name]_ Circuit 24  Energy)
+- Circuit 24 Power (energy:  _[Device Name]_ Circuit 24 Energy)
 - Circuit 24 Voltage  _(disabled)_
 - Circuit 24 Current  _(disabled)_
-- Circuit 25 Power (energy:  _[Device Name]_ Circuit 25  Energy)
+- Circuit 25 Power (energy:  _[Device Name]_ Circuit 25 Energy)
 - Circuit 25 Voltage  _(disabled)_
 - Circuit 25 Current  _(disabled)_
-- Circuit 26 Power (energy:  _[Device Name]_ Circuit 26  Energy)
+- Circuit 26 Power (energy:  _[Device Name]_ Circuit 26 Energy)
 - Circuit 26 Voltage  _(disabled)_
 - Circuit 26 Current  _(disabled)_
-- Circuit 27 Power (energy:  _[Device Name]_ Circuit 27  Energy)
+- Circuit 27 Power (energy:  _[Device Name]_ Circuit 27 Energy)
 - Circuit 27 Voltage  _(disabled)_
 - Circuit 27 Current  _(disabled)_
-- Circuit 28 Power (energy:  _[Device Name]_ Circuit 28  Energy)
+- Circuit 28 Power (energy:  _[Device Name]_ Circuit 28 Energy)
 - Circuit 28 Voltage  _(disabled)_
 - Circuit 28 Current  _(disabled)_
-- Circuit 29 Power (energy:  _[Device Name]_ Circuit 29  Energy)
+- Circuit 29 Power (energy:  _[Device Name]_ Circuit 29 Energy)
 - Circuit 29 Voltage  _(disabled)_
 - Circuit 29 Current  _(disabled)_
-- Circuit 30 Power (energy:  _[Device Name]_ Circuit 30  Energy)
+- Circuit 30 Power (energy:  _[Device Name]_ Circuit 30 Energy)
 - Circuit 30 Voltage  _(disabled)_
 - Circuit 30 Current  _(disabled)_
-- Circuit 31 Power (energy:  _[Device Name]_ Circuit 31  Energy)
+- Circuit 31 Power (energy:  _[Device Name]_ Circuit 31 Energy)
 - Circuit 31 Voltage  _(disabled)_
 - Circuit 31 Current  _(disabled)_
-- Circuit 32 Power (energy:  _[Device Name]_ Circuit 32  Energy)
+- Circuit 32 Power (energy:  _[Device Name]_ Circuit 32 Energy)
 - Circuit 32 Voltage  _(disabled)_
 - Circuit 32 Current  _(disabled)_
-- Circuit 33 Power (energy:  _[Device Name]_ Circuit 33  Energy)
+- Circuit 33 Power (energy:  _[Device Name]_ Circuit 33 Energy)
 - Circuit 33 Voltage  _(disabled)_
 - Circuit 33 Current  _(disabled)_
-- Circuit 34 Power (energy:  _[Device Name]_ Circuit 34  Energy)
+- Circuit 34 Power (energy:  _[Device Name]_ Circuit 34 Energy)
 - Circuit 34 Voltage  _(disabled)_
 - Circuit 34 Current  _(disabled)_
-- Circuit 35 Power (energy:  _[Device Name]_ Circuit 35  Energy)
+- Circuit 35 Power (energy:  _[Device Name]_ Circuit 35 Energy)
 - Circuit 35 Voltage  _(disabled)_
 - Circuit 35 Current  _(disabled)_
-- Circuit 36 Power (energy:  _[Device Name]_ Circuit 36  Energy)
+- Circuit 36 Power (energy:  _[Device Name]_ Circuit 36 Energy)
 - Circuit 36 Voltage  _(disabled)_
 - Circuit 36 Current  _(disabled)_
-- Circuit 37 Power (energy:  _[Device Name]_ Circuit 37  Energy)
+- Circuit 37 Power (energy:  _[Device Name]_ Circuit 37 Energy)
 - Circuit 37 Voltage  _(disabled)_
 - Circuit 37 Current  _(disabled)_
-- Circuit 38 Power (energy:  _[Device Name]_ Circuit 38  Energy)
+- Circuit 38 Power (energy:  _[Device Name]_ Circuit 38 Energy)
 - Circuit 38 Voltage  _(disabled)_
 - Circuit 38 Current  _(disabled)_
-- Circuit 39 Power (energy:  _[Device Name]_ Circuit 39  Energy)
+- Circuit 39 Power (energy:  _[Device Name]_ Circuit 39 Energy)
 - Circuit 39 Voltage  _(disabled)_
 - Circuit 39 Current  _(disabled)_
-- Circuit 40 Power (energy:  _[Device Name]_ Circuit 40  Energy)
+- Circuit 40 Power (energy:  _[Device Name]_ Circuit 40 Energy)
 - Circuit 40 Voltage  _(disabled)_
 - Circuit 40 Current  _(disabled)_
+- Status
+- Grid Power
+- Grid Import Power (energy:  _[Device Name]_ Grid Import Energy)
+- Grid Export Power (energy:  _[Device Name]_ Grid Export Energy)
+- Grid Meter 964  _(disabled)_
+- Grid Meter 965  _(disabled)_
+- Grid Meter 966  _(disabled)_
+- Grid Meter 967  _(disabled)_
+
+*Binary sensors*
+- Grid
+- Grid Energized
+- EPS Mode  _(disabled)_
+- Storm Guard  _(disabled)_
 
 </p></details>
 
-<details><summary> OCEAN_PRO <i>(sensors: 11)</i> </summary>
+<details><summary> OCEAN_PRO <i>(sensors: 72)</i> </summary>
 <p>
 
 *Sensors*
 - Inverter Output Power
+- Total Solar
+- Grid Power
+- Battery Pack Voltage  _(disabled)_
+- Battery Packs Online  _(disabled)_
+- Battery Pack Current (raw)  _(disabled)_
 - Battery Power
+- PCS Phase A Voltage
+- PCS Phase A Current
+- PCS Phase A Power
+- PCS Phase B Voltage
+- PCS Phase B Current
+- PCS Phase B Power
 - Status
-- PV1 Power (energy:  _[Device Name]_ PV1  Energy)
-- PV2 Power (energy:  _[Device Name]_ PV2  Energy)
-- PV3 Power (energy:  _[Device Name]_ PV3  Energy)
-- PV4 Power (energy:  _[Device Name]_ PV4  Energy)
-- PV5 Power (energy:  _[Device Name]_ PV5  Energy)
-- PV6 Power (energy:  _[Device Name]_ PV6  Energy)
-- PV7 Power (energy:  _[Device Name]_ PV7  Energy)
-- PV8 Power (energy:  _[Device Name]_ PV8  Energy)
+- Grid Frequency
+- Grid Voltage L1
+- Grid Voltage L2
+- Grid Current L1
+- Grid Current L2
+- DC Bus Voltage
+- DC Bus Voltage 2
+- PV1 MPPT Fault Code  _(disabled)_
+- PV1 MPPT State  _(disabled)_
+- PV2 MPPT Fault Code  _(disabled)_
+- PV2 MPPT State  _(disabled)_
+- PV3 MPPT Fault Code  _(disabled)_
+- PV3 MPPT State  _(disabled)_
+- PV4 MPPT Fault Code  _(disabled)_
+- PV4 MPPT State  _(disabled)_
+- PV5 MPPT Fault Code  _(disabled)_
+- PV5 MPPT State  _(disabled)_
+- PV6 MPPT Fault Code  _(disabled)_
+- PV6 MPPT State  _(disabled)_
+- PV7 MPPT Fault Code  _(disabled)_
+- PV7 MPPT State  _(disabled)_
+- PV8 MPPT Fault Code  _(disabled)_
+- PV8 MPPT State  _(disabled)_
+- MPPT Parallel Detect  _(disabled)_
+- MPPT Bus Voltage Setpoint  _(disabled)_
+- MPPT Bus Voltage  _(disabled)_
+- MPPT Power Limit  _(disabled)_
+- MPPT Warning  _(disabled)_
+- MPPT Insulation Check Done  _(disabled)_
+- Device Temperature 1  _(disabled)_
+- Device Temperature 2  _(disabled)_
+- Device Temperature 3  _(disabled)_
+- Device Temperature 4  _(disabled)_
+- Device Temperature 5  _(disabled)_
+- PV1 Power (energy:  _[Device Name]_ PV1 Energy)
+- PV2 Power (energy:  _[Device Name]_ PV2 Energy)
+- PV3 Power (energy:  _[Device Name]_ PV3 Energy)
+- PV4 Power (energy:  _[Device Name]_ PV4 Energy)
+- PV5 Power (energy:  _[Device Name]_ PV5 Energy)
+- PV6 Power (energy:  _[Device Name]_ PV6 Energy)
+- PV7 Power (energy:  _[Device Name]_ PV7 Energy)
+- PV8 Power (energy:  _[Device Name]_ PV8 Energy)
+- PV1 Voltage  _(disabled)_
+- PV1 Current  _(disabled)_
+- PV2 Voltage  _(disabled)_
+- PV2 Current  _(disabled)_
+- PV3 Voltage  _(disabled)_
+- PV3 Current  _(disabled)_
+- PV4 Voltage  _(disabled)_
+- PV4 Current  _(disabled)_
+- PV5 Voltage  _(disabled)_
+- PV5 Current  _(disabled)_
+- PV6 Voltage  _(disabled)_
+- PV6 Current  _(disabled)_
+- PV7 Voltage  _(disabled)_
+- PV7 Current  _(disabled)_
+- PV8 Voltage  _(disabled)_
+- PV8 Current  _(disabled)_
 
 </p></details>
 
@@ -1860,6 +2136,39 @@
 
 </p></details>
 
+<details><summary> SMART_GENERATOR <i>(sensors: 19, binary_sensors: 1, switches: 2)</i> </summary>
+<p>
+
+*Sensors*
+- AC Out Power
+- DC Out Power
+- Total Out Power
+- Generator Max Output Power
+- Fuel Level
+- Remaining Time
+- Motor Run Time
+- AC Out Volts
+- DC Out Voltage
+- AC Out Current
+- DC Out Current
+- Temperature
+- System Mode
+- Error Code
+- Generator Type  _(disabled)_
+- Unit Number  _(disabled)_
+- Firmware Version  _(disabled)_
+- Cell ID  _(disabled)_
+- Status
+
+*Binary sensors*
+- DC Output State
+
+*Switches*
+- Generator Motor
+- AC Enabled
+
+</p></details>
+
 <details><summary> STREAM_AC <i>(sensors: 42)</i> </summary>
 <p>
 
@@ -1906,6 +2215,60 @@
 - Power AC SYS  _(disabled)_
 - Battery Temperature  _(disabled)_
 - Battery Volts  _(disabled)_
+
+</p></details>
+
+<details><summary> STREAM_AC_5000 <i>(sensors: 30, binary_sensors: 1, switches: 3, sliders: 4, selects: 1)</i> </summary>
+<p>
+
+*Sensors*
+- Battery Level
+- Power Battery SOC  _(disabled)_
+- Battery Level (BMS)  _(disabled)_
+- Battery Level (pack)  _(disabled)_
+- Stored Energy
+- Remaining Time
+- Charge Remaining Time  _(disabled)_
+- Discharge Remaining Time  _(disabled)_
+- Grid Port Power
+- Battery Power
+- Charge Power Limit  _(disabled)_
+- Max Discharge Power  _(disabled)_
+- Feed-in Power Max  _(disabled)_
+- Power Grid Global
+- Power Grid L1
+- Power Grid L2
+- Power Grid L3
+- Power Grid (L1) Volts  _(disabled)_
+- Power Grid (L2) Volts  _(disabled)_
+- Power Grid (L3) Volts  _(disabled)_
+- Power Grid Frequency  _(disabled)_
+- Min Cell Volts  _(disabled)_
+- Max Cell Volts  _(disabled)_
+- Real State of Health  _(disabled)_
+- State of Health  _(disabled)_
+- Cumulative Capacity Charge (mAh)  _(disabled)_
+- Cumulative Capacity Discharge (mAh)  _(disabled)_
+- Cumulative Energy Charge (Wh)
+- Cumulative Energy Discharge (Wh)
+- Status
+
+*Binary sensors*
+- P1 Meter Link
+
+*Switches*
+- AC Output
+- X-Boost
+- UPS Mode
+
+*Sliders (numbers)*
+- Max Charge Level
+- Min Discharge Level
+- Net Power Out Limit
+- Net Power In Limit
+
+*Selects*
+- Work Mode
 
 </p></details>
 
@@ -2186,8 +2549,8 @@
 - State of Health
 - Battery Level
 - Battery Level (Precise)  _(disabled)_
-- Total In Power (energy:  _[Device Name]_ Total In  Energy)
-- Total Out Power (energy:  _[Device Name]_ Total Out  Energy)
+- Total In Power (energy:  _[Device Name]_ Total In Energy)
+- Total Out Power (energy:  _[Device Name]_ Total Out Energy)
 - Main Battery Current
 - AC In Power
 - AC Out Power
@@ -2289,53 +2652,53 @@
 - Wireless 4G SIM ID  _(disabled)_
 - Internet Connection Type  _(disabled)_
 - Error Code
-- Total In Power (energy:  _[Device Name]_ Total In  Energy)
-- Total Out Power (energy:  _[Device Name]_ Total Out  Energy)
-- Power I/O Port Input Power (energy:  _[Device Name]_  Energy I/O Port Input  Energy)
+- Total In Power (energy:  _[Device Name]_ Total In Energy)
+- Total Out Power (energy:  _[Device Name]_ Total Out Energy)
+- Power I/O Port Input Power (energy:  _[Device Name]_ Power I/O Port Input Energy)
 - Power I/O Port Input Current  _(disabled)_
 - Power I/O Port Input Voltage  _(disabled)_
-- Power I/O Port Output Power (energy:  _[Device Name]_  Energy I/O Port Output  Energy)
+- Power I/O Port Output Power (energy:  _[Device Name]_ Power I/O Port Output Energy)
 - Power I/O Port Output Current  _(disabled)_
 - Power I/O Port Output Voltage  _(disabled)_
 - Power I/O Port Input Type
-- AC In Power (energy:  _[Device Name]_ AC In  Energy)
+- AC In Power (energy:  _[Device Name]_ AC In Energy)
 - AC In Current  _(disabled)_
 - AC In Volts  _(disabled)_
-- USB (1) Out Power (energy:  _[Device Name]_ USB (1) Out  Energy)
-- USB (2) Out Power (energy:  _[Device Name]_ USB (2) Out  Energy)
-- Type-C (1) Out Power (energy:  _[Device Name]_ Type-C (1) Out  Energy)
-- Type-C (2) Out Power (energy:  _[Device Name]_ Type-C (2) Out  Energy)
-- Solar (1) In Power (energy:  _[Device Name]_ Solar (1) In  Energy)
+- USB (1) Out Power (energy:  _[Device Name]_ USB (1) Out Energy)
+- USB (2) Out Power (energy:  _[Device Name]_ USB (2) Out Energy)
+- Type-C (1) Out Power (energy:  _[Device Name]_ Type-C (1) Out Energy)
+- Type-C (2) Out Power (energy:  _[Device Name]_ Type-C (2) Out Energy)
+- Solar (1) In Power (energy:  _[Device Name]_ Solar (1) In Energy)
 - Solar (1) In Amps  _(disabled)_
 - Solar (1) In Volts  _(disabled)_
-- Solar (2) In Power (energy:  _[Device Name]_ Solar (2) In  Energy)
+- Solar (2) In Power (energy:  _[Device Name]_ Solar (2) In Energy)
 - Solar (2) In Amps  _(disabled)_
 - Solar (2) In Volts  _(disabled)_
-- AC (1) Out Power (energy:  _[Device Name]_ AC (1) Out  Energy)
+- AC (1) Out Power (energy:  _[Device Name]_ AC (1) Out Energy)
 - AC (1) Out Current  _(disabled)_
 - AC (1) Out Voltage  _(disabled)_
 - AC (1) Out Frequency  _(disabled)_
-- AC (2) Out Power (energy:  _[Device Name]_ AC (2) Out  Energy)
+- AC (2) Out Power (energy:  _[Device Name]_ AC (2) Out Energy)
 - AC (2) Out Current  _(disabled)_
 - AC (2) Out Voltage  _(disabled)_
 - AC (2) Out Frequency  _(disabled)_
-- AC (3) Out Power (energy:  _[Device Name]_ AC (3) Out  Energy)
+- AC (3) Out Power (energy:  _[Device Name]_ AC (3) Out Energy)
 - AC (3) Out Current  _(disabled)_
 - AC (3) Out Voltage  _(disabled)_
 - AC (3) Out Frequency  _(disabled)_
-- AC (4) Out Power (energy:  _[Device Name]_ AC (4) Out  Energy)
+- AC (4) Out Power (energy:  _[Device Name]_ AC (4) Out Energy)
 - AC (4) Out Current  _(disabled)_
 - AC (4) Out Voltage  _(disabled)_
 - AC (4) Out Frequency  _(disabled)_
-- AC (5) Out Power (energy:  _[Device Name]_ AC (5) Out  Energy)
+- AC (5) Out Power (energy:  _[Device Name]_ AC (5) Out Energy)
 - AC (5) Out Current  _(disabled)_
 - AC (5) Out Voltage  _(disabled)_
 - AC (5) Out Frequency  _(disabled)_
-- AC (6) Out Power (energy:  _[Device Name]_ AC (6) Out  Energy)
+- AC (6) Out Power (energy:  _[Device Name]_ AC (6) Out Energy)
 - AC (6) Out Current  _(disabled)_
 - AC (6) Out Voltage  _(disabled)_
 - AC (6) Out Frequency  _(disabled)_
-- DC Anderson Out Power (energy:  _[Device Name]_ DC Anderson Out  Energy)
+- DC Anderson Out Power (energy:  _[Device Name]_ DC Anderson Out Energy)
 
 *Switches*
 - Wireless 4G Enabled
@@ -2361,13 +2724,13 @@
 - State of Health
 - Battery Level
 - Battery Charging State
-- Total In Power (energy:  _[Device Name]_ Total In  Energy)
-- Total Out Power (energy:  _[Device Name]_ Total Out  Energy)
-- AC In Power (energy:  _[Device Name]_ AC In  Energy)
-- AC Out Power (energy:  _[Device Name]_ AC Out  Energy)
+- Total In Power (energy:  _[Device Name]_ Total In Energy)
+- Total Out Power (energy:  _[Device Name]_ Total Out Energy)
+- AC In Power (energy:  _[Device Name]_ AC In Energy)
+- AC Out Power (energy:  _[Device Name]_ AC Out Energy)
 - AC In Volts
 - AC Out Volts
-- Solar In Power (energy:  _[Device Name]_ Solar In  Energy)
+- Solar In Power (energy:  _[Device Name]_ Solar In Energy)
 - DC Out Power
 - Type-C (1) Out Power
 - Type-C (2) Out Power
@@ -2549,16 +2912,16 @@
 - State of Health
 - Battery Level
 - Battery Charging State
-- Total In Power (energy:  _[Device Name]_ Total In  Energy)
-- Total Out Power (energy:  _[Device Name]_ Total Out  Energy)
-- AC In Power (energy:  _[Device Name]_ AC In  Energy)
-- AC Out Power (energy:  _[Device Name]_ AC Out  Energy)
+- Total In Power (energy:  _[Device Name]_ Total In Energy)
+- Total Out Power (energy:  _[Device Name]_ Total Out Energy)
+- AC In Power (energy:  _[Device Name]_ AC In Energy)
+- AC Out Power (energy:  _[Device Name]_ AC Out Energy)
 - AC In Volts
 - AC Out Volts
 - Type-C In Power
 - Solar In Current
 - Solar In Voltage
-- Solar In Power (energy:  _[Device Name]_ Solar In  Energy)
+- Solar In Power (energy:  _[Device Name]_ Solar In Energy)
 - DC Out Power
 - Type-C Out Power
 - USB Out Power
@@ -2748,8 +3111,8 @@
 - Discharge Remaining Time
 - Total Charging Time
 - Total Discharging Time
-- Total In Power (energy:  _[Device Name]_ Total In  Energy)
-- Total Out Power (energy:  _[Device Name]_ Total Out  Energy)
+- Total In Power (energy:  _[Device Name]_ Total In Energy)
+- Total Out Power (energy:  _[Device Name]_ Total Out Energy)
 - AC In Power
 - Real-time grid power
 - AC Out Power
@@ -2802,8 +3165,8 @@
 *Sensors*
 - Main Battery Level
 - Battery Charging State
-- Total In Power (energy:  _[Device Name]_ Total In  Energy)
-- Total Out Power (energy:  _[Device Name]_ Total Out  Energy)
+- Total In Power (energy:  _[Device Name]_ Total In Energy)
+- Total Out Power (energy:  _[Device Name]_ Total Out Energy)
 - AC In Power
 - Solar In Power
 - Solar 2 In Power
@@ -3099,7 +3462,8 @@
 - Cumulative Energy Discharge (Wh)
 - Charge Remaining Time  _(disabled)_
 - Discharge Remaining Time  _(disabled)_
-- Battery Level  _(auto)_
+- Battery Level
+- Battery Level (CMS)  _(auto)_
 - Stored Energy
 - Max Charge Level
 - Min Discharge Level
@@ -3143,7 +3507,6 @@
 - Real State of Health  _(disabled)_
 - Remain Capacity  _(disabled)_
 - Remaining Time
-- Power Battery
 - State of Health
 - Power AC SYS
 - Battery Temperature
@@ -3171,7 +3534,8 @@
 - Cumulative Energy Discharge (Wh)
 - Charge Remaining Time  _(disabled)_
 - Discharge Remaining Time  _(disabled)_
-- Battery Level  _(auto)_
+- Battery Level
+- Battery Level (CMS)  _(auto)_
 - Stored Energy
 - Max Charge Level
 - Min Discharge Level
@@ -3215,7 +3579,6 @@
 - Real State of Health  _(disabled)_
 - Remain Capacity  _(disabled)_
 - Remaining Time
-- Power Battery
 - State of Health
 - Power AC SYS
 - Battery Temperature
@@ -3243,7 +3606,8 @@
 - Cumulative Energy Discharge (Wh)
 - Charge Remaining Time  _(disabled)_
 - Discharge Remaining Time  _(disabled)_
-- Battery Level  _(auto)_
+- Battery Level
+- Battery Level (CMS)  _(auto)_
 - Stored Energy
 - Max Charge Level
 - Min Discharge Level
@@ -3287,7 +3651,6 @@
 - Real State of Health  _(disabled)_
 - Remain Capacity  _(disabled)_
 - Remaining Time
-- Power Battery
 - State of Health
 - Power AC SYS
 - Battery Temperature
@@ -3315,7 +3678,8 @@
 - Cumulative Energy Discharge (Wh)
 - Charge Remaining Time  _(disabled)_
 - Discharge Remaining Time  _(disabled)_
-- Battery Level  _(auto)_
+- Battery Level
+- Battery Level (CMS)  _(auto)_
 - Stored Energy
 - Max Charge Level
 - Min Discharge Level
@@ -3359,7 +3723,6 @@
 - Real State of Health  _(disabled)_
 - Remain Capacity  _(disabled)_
 - Remaining Time
-- Power Battery
 - State of Health
 - Power AC SYS
 - Battery Temperature
@@ -3398,7 +3761,7 @@
 
 </p></details>
 
-<details><summary> Smart Home Panel (API) <i>(sensors: 67, binary_sensors: 1, switches: 4, sliders: 4, selects: 11)</i> </summary>
+<details><summary> Smart Home Panel (API) <i>(sensors: 67, binary_sensors: 1, switches: 5, sliders: 6, selects: 11)</i> </summary>
 <p>
 
 *Sensors*
@@ -3412,10 +3775,10 @@
 - Battery 2 Discharge Remaining Time  _(disabled)_
 - Battery 1 Temperature
 - Battery 2 Temperature  _(disabled)_
-- Battery 1 Input Power (energy:  _[Device Name]_ Battery 1 Input  Energy)
-- Battery 2 Input Power  _(disabled)_ (energy:  _[Device Name]_ Battery 2 Input  Energy)
-- Battery 1 Output Power (energy:  _[Device Name]_ Battery 1 Output  Energy)
-- Battery 2 Output Power  _(disabled)_ (energy:  _[Device Name]_ Battery 2 Output  Energy)
+- Battery 1 Input Power (energy:  _[Device Name]_ Battery 1 Input Energy)
+- Battery 2 Input Power  _(disabled)_ (energy:  _[Device Name]_ Battery 2 Input Energy)
+- Battery 1 Output Power (energy:  _[Device Name]_ Battery 1 Output Energy)
+- Battery 2 Output Power  _(disabled)_ (energy:  _[Device Name]_ Battery 2 Output Energy)
 - Power Grid Today
 - Battery Today
 - Power Grid Voltage
@@ -3432,42 +3795,42 @@
 - Circuit 8 Current  _(disabled)_
 - Circuit 9 Current  _(disabled)_
 - Circuit 10 Current  _(disabled)_
-- Breaker 1 Power (energy:  _[Device Name]_ Breaker 1  Energy)
-- Breaker 2 Power (energy:  _[Device Name]_ Breaker 2  Energy)
-- Breaker 3 Power (energy:  _[Device Name]_ Breaker 3  Energy)
-- Breaker 4 Power (energy:  _[Device Name]_ Breaker 4  Energy)
-- Breaker 5 Power (energy:  _[Device Name]_ Breaker 5  Energy)
-- Breaker 6 Power (energy:  _[Device Name]_ Breaker 6  Energy)
-- Breaker 7 Power (energy:  _[Device Name]_ Breaker 7  Energy)
-- Breaker 8 Power (energy:  _[Device Name]_ Breaker 8  Energy)
-- Breaker 9 Power (energy:  _[Device Name]_ Breaker 9  Energy)
-- Breaker 10 Power (energy:  _[Device Name]_ Breaker 10  Energy)
-- Breaker 1 Battery Power (energy:  _[Device Name]_ Breaker 1 Battery  Energy)
-- Breaker 1 Grid Power (energy:  _[Device Name]_ Breaker 1 Grid  Energy)
-- Breaker 2 Battery Power (energy:  _[Device Name]_ Breaker 2 Battery  Energy)
-- Breaker 2 Grid Power (energy:  _[Device Name]_ Breaker 2 Grid  Energy)
-- Breaker 3 Battery Power (energy:  _[Device Name]_ Breaker 3 Battery  Energy)
-- Breaker 3 Grid Power (energy:  _[Device Name]_ Breaker 3 Grid  Energy)
-- Breaker 4 Battery Power (energy:  _[Device Name]_ Breaker 4 Battery  Energy)
-- Breaker 4 Grid Power (energy:  _[Device Name]_ Breaker 4 Grid  Energy)
-- Breaker 5 Battery Power (energy:  _[Device Name]_ Breaker 5 Battery  Energy)
-- Breaker 5 Grid Power (energy:  _[Device Name]_ Breaker 5 Grid  Energy)
-- Breaker 6 Battery Power (energy:  _[Device Name]_ Breaker 6 Battery  Energy)
-- Breaker 6 Grid Power (energy:  _[Device Name]_ Breaker 6 Grid  Energy)
-- Breaker 7 Battery Power (energy:  _[Device Name]_ Breaker 7 Battery  Energy)
-- Breaker 7 Grid Power (energy:  _[Device Name]_ Breaker 7 Grid  Energy)
-- Breaker 8 Battery Power (energy:  _[Device Name]_ Breaker 8 Battery  Energy)
-- Breaker 8 Grid Power (energy:  _[Device Name]_ Breaker 8 Grid  Energy)
-- Breaker 9 Battery Power (energy:  _[Device Name]_ Breaker 9 Battery  Energy)
-- Breaker 9 Grid Power (energy:  _[Device Name]_ Breaker 9 Grid  Energy)
-- Breaker 10 Battery Power (energy:  _[Device Name]_ Breaker 10 Battery  Energy)
-- Breaker 10 Grid Power (energy:  _[Device Name]_ Breaker 10 Grid  Energy)
-- Battery 1 Power (energy:  _[Device Name]_ Battery 1  Energy)
-- Battery 2 Power (energy:  _[Device Name]_ Battery 2  Energy)
-- Circuits Combined Power (energy:  _[Device Name]_ Circuits Combined  Energy)
-- Circuits Battery Demand Power (energy:  _[Device Name]_ Circuits Battery Demand  Energy)
-- Circuits Grid Demand Power (energy:  _[Device Name]_ Circuits Grid Demand  Energy)
-- Battery Combined Power (energy:  _[Device Name]_ Battery Combined  Energy)
+- Breaker 1 Power (energy:  _[Device Name]_ Breaker 1 Energy)
+- Breaker 2 Power (energy:  _[Device Name]_ Breaker 2 Energy)
+- Breaker 3 Power (energy:  _[Device Name]_ Breaker 3 Energy)
+- Breaker 4 Power (energy:  _[Device Name]_ Breaker 4 Energy)
+- Breaker 5 Power (energy:  _[Device Name]_ Breaker 5 Energy)
+- Breaker 6 Power (energy:  _[Device Name]_ Breaker 6 Energy)
+- Breaker 7 Power (energy:  _[Device Name]_ Breaker 7 Energy)
+- Breaker 8 Power (energy:  _[Device Name]_ Breaker 8 Energy)
+- Breaker 9 Power (energy:  _[Device Name]_ Breaker 9 Energy)
+- Breaker 10 Power (energy:  _[Device Name]_ Breaker 10 Energy)
+- Breaker 1 Battery Power (energy:  _[Device Name]_ Breaker 1 Battery Energy)
+- Breaker 1 Grid Power (energy:  _[Device Name]_ Breaker 1 Grid Energy)
+- Breaker 2 Battery Power (energy:  _[Device Name]_ Breaker 2 Battery Energy)
+- Breaker 2 Grid Power (energy:  _[Device Name]_ Breaker 2 Grid Energy)
+- Breaker 3 Battery Power (energy:  _[Device Name]_ Breaker 3 Battery Energy)
+- Breaker 3 Grid Power (energy:  _[Device Name]_ Breaker 3 Grid Energy)
+- Breaker 4 Battery Power (energy:  _[Device Name]_ Breaker 4 Battery Energy)
+- Breaker 4 Grid Power (energy:  _[Device Name]_ Breaker 4 Grid Energy)
+- Breaker 5 Battery Power (energy:  _[Device Name]_ Breaker 5 Battery Energy)
+- Breaker 5 Grid Power (energy:  _[Device Name]_ Breaker 5 Grid Energy)
+- Breaker 6 Battery Power (energy:  _[Device Name]_ Breaker 6 Battery Energy)
+- Breaker 6 Grid Power (energy:  _[Device Name]_ Breaker 6 Grid Energy)
+- Breaker 7 Battery Power (energy:  _[Device Name]_ Breaker 7 Battery Energy)
+- Breaker 7 Grid Power (energy:  _[Device Name]_ Breaker 7 Grid Energy)
+- Breaker 8 Battery Power (energy:  _[Device Name]_ Breaker 8 Battery Energy)
+- Breaker 8 Grid Power (energy:  _[Device Name]_ Breaker 8 Grid Energy)
+- Breaker 9 Battery Power (energy:  _[Device Name]_ Breaker 9 Battery Energy)
+- Breaker 9 Grid Power (energy:  _[Device Name]_ Breaker 9 Grid Energy)
+- Breaker 10 Battery Power (energy:  _[Device Name]_ Breaker 10 Battery Energy)
+- Breaker 10 Grid Power (energy:  _[Device Name]_ Breaker 10 Grid Energy)
+- Battery 1 Power (energy:  _[Device Name]_ Battery 1 Energy)
+- Battery 2 Power (energy:  _[Device Name]_ Battery 2 Energy)
+- Circuits Combined Power (energy:  _[Device Name]_ Circuits Combined Energy)
+- Circuits Battery Demand Power (energy:  _[Device Name]_ Circuits Battery Demand Energy)
+- Circuits Grid Demand Power (energy:  _[Device Name]_ Circuits Grid Demand Energy)
+- Battery Combined Power (energy:  _[Device Name]_ Battery Combined Energy)
 - Status
 
 *Binary sensors*
@@ -3476,6 +3839,7 @@
 *Switches*
 - EPS Mode
 - Scheduled Charge
+- Alternating Charge
 - Battery 1 Charge
 - Battery 2 Charge
 
@@ -3484,6 +3848,8 @@
 - Max Charge Level
 - Scheduled Charge Battery Level
 - Scheduled Charge Power
+- Alternating Charge Battery Level
+- Alternating Charge Power
 
 *Selects*
 - Circuit 1 Mode _(read-only)_
@@ -3505,8 +3871,8 @@
 
 *Sensors*
 - Status (Scheduled)
-- AC In Power (energy:  _[Device Name]_ AC In  Energy)
-- AC Out Power (energy:  _[Device Name]_ AC Out  Energy)
+- AC In Power (energy:  _[Device Name]_ AC In Energy)
+- AC Out Power (energy:  _[Device Name]_ AC Out Energy)
 - Battery Level
 - Discharge Remaining Time
 - Power Grid Voltage  _(disabled)_
@@ -3517,21 +3883,21 @@
 - Battery 1 Level  _(disabled)_
 - Battery 2 Level  _(disabled)_
 - Battery 3 Level  _(disabled)_
-- Battery 1 Power  _(disabled)_ (energy:  _[Device Name]_ Battery 1  Energy)
-- Battery 2 Power  _(disabled)_ (energy:  _[Device Name]_ Battery 2  Energy)
-- Battery 3 Power  _(disabled)_ (energy:  _[Device Name]_ Battery 3  Energy)
-- Breaker1 Power (energy:  _[Device Name]_ Breaker1  Energy)
-- Breaker2 Power (energy:  _[Device Name]_ Breaker2  Energy)
-- Breaker3 Power (energy:  _[Device Name]_ Breaker3  Energy)
-- Breaker4 Power (energy:  _[Device Name]_ Breaker4  Energy)
-- Breaker5 Power (energy:  _[Device Name]_ Breaker5  Energy)
-- Breaker6 Power (energy:  _[Device Name]_ Breaker6  Energy)
-- Breaker7 Power (energy:  _[Device Name]_ Breaker7  Energy)
-- Breaker8 Power (energy:  _[Device Name]_ Breaker8  Energy)
-- Breaker9 Power (energy:  _[Device Name]_ Breaker9  Energy)
-- Breaker10 Power (energy:  _[Device Name]_ Breaker10  Energy)
-- Breaker11 Power (energy:  _[Device Name]_ Breaker11  Energy)
-- Breaker12 Power (energy:  _[Device Name]_ Breaker12  Energy)
+- Battery 1 Power  _(disabled)_ (energy:  _[Device Name]_ Battery 1 Energy)
+- Battery 2 Power  _(disabled)_ (energy:  _[Device Name]_ Battery 2 Energy)
+- Battery 3 Power  _(disabled)_ (energy:  _[Device Name]_ Battery 3 Energy)
+- Breaker1 Power (energy:  _[Device Name]_ Breaker1 Energy)
+- Breaker2 Power (energy:  _[Device Name]_ Breaker2 Energy)
+- Breaker3 Power (energy:  _[Device Name]_ Breaker3 Energy)
+- Breaker4 Power (energy:  _[Device Name]_ Breaker4 Energy)
+- Breaker5 Power (energy:  _[Device Name]_ Breaker5 Energy)
+- Breaker6 Power (energy:  _[Device Name]_ Breaker6 Energy)
+- Breaker7 Power (energy:  _[Device Name]_ Breaker7 Energy)
+- Breaker8 Power (energy:  _[Device Name]_ Breaker8 Energy)
+- Breaker9 Power (energy:  _[Device Name]_ Breaker9 Energy)
+- Breaker10 Power (energy:  _[Device Name]_ Breaker10 Energy)
+- Breaker11 Power (energy:  _[Device Name]_ Breaker11 Energy)
+- Breaker12 Power (energy:  _[Device Name]_ Breaker12 Energy)
 
 *Binary sensors*
 - Power Grid

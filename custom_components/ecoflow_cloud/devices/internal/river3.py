@@ -33,6 +33,8 @@ from custom_components.ecoflow_cloud.select import (
 from custom_components.ecoflow_cloud.sensor import (
     CapacitySensorEntity,
     CyclesSensorEntity,
+    FanSensorEntity,
+    FrequencySensorEntity,
     InEnergySensorEntity,
     InEnergySolarSensorEntity,
     InMilliampSensorEntity,
@@ -40,13 +42,16 @@ from custom_components.ecoflow_cloud.sensor import (
     InWattsSensorEntity,
     LevelSensorEntity,
     MilliVoltSensorEntity,
+    MiscSensorEntity,
     OutEnergySensorEntity,
+    OutVoltSensorEntity,
     OutWattsSensorEntity,
     QuotaStatusSensorEntity,
     RemainSensorEntity,
     StateOfHealthSensorEntity,
     TempSensorEntity,
     VoltSensorEntity,
+    WattsSensorEntity,
 )
 from custom_components.ecoflow_cloud.switch import BeeperEntity, EnabledEntity
 
@@ -189,6 +194,8 @@ class OutWattsAbsSensorEntity(OutWattsSensorEntity):
 class River3(BaseInternalDevice):
     """EcoFlow River 3 device implementation using protobuf decoding."""
 
+    _reports_bms_soh: bool = False
+
     @staticmethod
     def default_charging_power_step() -> int:
         return 50
@@ -213,7 +220,6 @@ class River3(BaseInternalDevice):
             InWattsSensorEntity(client, self, "pow_get_ac_in", const.AC_IN_POWER),
             OutWattsAbsSensorEntity(client, self, "pow_get_ac_out", const.AC_OUT_POWER),
             InVoltSensorEntity(client, self, "plug_in_info_ac_in_vol", const.AC_IN_VOLT),
-            # AC output voltage not available in proto
             OutWattsSensorEntity(client, self, "pow_get_12v", const.DC_OUT_POWER),
             OutWattsAbsSensorEntity(client, self, "pow_get_typec1", const.TYPEC_1_OUT_POWER),
             OutWattsAbsSensorEntity(client, self, "pow_get_qcusb1", const.USB_QC_1_OUT_POWER),
@@ -239,6 +245,26 @@ class River3(BaseInternalDevice):
             OutEnergySensorEntity(client, self, "dc12v_out_energy", "DC 12V Output Energy", False),
             OutEnergySensorEntity(client, self, "typec_out_energy", "Type-C Output Energy", False),
             OutEnergySensorEntity(client, self, "usba_out_energy", "USB-A Output Energy", False),
+            StateOfHealthSensorEntity(client, self, "calendar_soh", const.CALENDAR_SOH),
+            StateOfHealthSensorEntity(client, self, "cycle_soh", const.CYCLE_SOH),
+            MilliVoltSensorEntity(client, self, "min_cell_vol", const.CELL_VOLT_MIN),
+            MilliVoltSensorEntity(client, self, "max_cell_vol", const.CELL_VOLT_MAX),
+            MilliVoltSensorEntity(client, self, "max_vol_diff", const.CELL_VOLT_DIFF),
+            MilliVoltSensorEntity(client, self, "msg32_2_1_cms_batt_vol_mv", const.BATTERY_PACK_VOLT, False),
+            OutVoltSensorEntity(client, self, "plug_in_info_ac_out_vol", const.AC_OUT_VOLT),
+            FrequencySensorEntity(client, self, "ac_out_freq", const.AC_OUT_FREQ),
+            WattsSensorEntity(client, self, "plug_in_info_ac_out_dsg_pow_max", const.AC_OUT_POWER_LIMIT, False),
+            WattsSensorEntity(client, self, "silence_chg_watt", const.QUIET_CHARGING_POWER, False),
+            TempSensorEntity(client, self, "max_env_temp", const.AMBIENT_TEMPERATURE),
+            TempSensorEntity(client, self, "bms_max_mos_temp", const.BMS_MOSFET_TEMP, False),
+            FanSensorEntity(client, self, "pcs_fan_level", const.FAN_LEVEL),
+            CapacitySensorEntity(client, self, "full_cap", const.BATTERY_FULL_CAPACITY, False),
+            CapacitySensorEntity(client, self, "remain_cap", const.BATTERY_REMAIN_CAPACITY, False),
+            MiscSensorEntity(client, self, "all_err_code", const.ERROR_CODE)
+            .attr("bms_err_code", "BMS Error Code", 0)
+            .attr("pd_err_code", "PD Error Code", 0)
+            .attr("llc_inv_err_code", "Inverter Error Code", 0)
+            .attr("mppt_err_code", "MPPT Error Code", 0),
             QuotaStatusSensorEntity(client, self),
         ]
 
@@ -398,6 +424,14 @@ class River3(BaseInternalDevice):
                 const.AC_TIMEOUT_OPTIONS,
                 lambda value: _create_river3_proto_command("ac_standby_time", int(value), device.device_data.sn),
             ),
+            DictSelectEntity(
+                client,
+                self,
+                "led_mode",
+                const.LED_MODE,
+                const.LED_MODE_OPTIONS,
+                lambda value: _create_river3_proto_command("cfg_led_mode", int(value), device.device_data.sn),
+            ),
         ]
 
     def _decode_all_headers(self, raw_data: bytes) -> dict[str, Any]:
@@ -430,6 +464,13 @@ class River3(BaseInternalDevice):
                 decoded = self._decode_message_by_type(decoded_pdata, header_info)
                 if decoded:
                     merged.update(decoded)
+                else:
+                    _LOGGER.debug(
+                        "[River3] skipped header cmdFunc=%s cmdId=%s src=%s: nothing decoded",
+                        header_info["cmdFunc"],
+                        header_info["cmdId"],
+                        header_info["src"],
+                    )
             except Exception as e:
                 _LOGGER.debug("[River3] header decode failed: %s", e)
                 continue
@@ -438,10 +479,17 @@ class River3(BaseInternalDevice):
     @override
     def _prepare_data(self, raw_data: bytes) -> dict[str, Any]:
         """Prepare River 3 data by decoding protobuf and flattening fields."""
+        # Status messages and command replies can be JSON rather than protobuf.
+        # Anything else is protobuf: handing it to the JSON parser only logs a
+        # WARNING + ERROR pair per message (issues #872, #936) and yields {}.
+        # No lstrip(): it strips a 0x0a tag, so a 123-byte protobuf header would look like JSON.
+        if raw_data[:1] == b"{":
+            return super()._prepare_data(raw_data)
+
         try:
             merged = self._decode_all_headers(raw_data)
             if not merged:
-                return super()._prepare_data(raw_data)
+                return {}
 
             # River 3 firmware doesn't send cfg_ac_out_open directly. The
             # live AC output state is carried by flow_info_ac_out instead
@@ -460,6 +508,15 @@ class River3(BaseInternalDevice):
                     merged["cfg_ac_out_open"] = (
                         1 if merged["output_power_off_memory"] else 0
                     )
+
+            # Some RIVER 3 units never send bms_batt_soh and report the
+            # battery's state of health only as cms_batt_soh (issue #936).
+            # Fill the SOH sensor from it until the device has shown that it
+            # sends bms_batt_soh itself, which then always wins.
+            if "bms_batt_soh" in merged:
+                self._reports_bms_soh = True
+            elif not self._reports_bms_soh and "cms_batt_soh" in merged:
+                merged["bms_batt_soh"] = merged["cms_batt_soh"]
 
             flat = self._flatten_dict(merged)
             return {"params": flat, "all_fields": merged}
