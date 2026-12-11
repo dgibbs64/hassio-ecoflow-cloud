@@ -97,7 +97,7 @@ class EcoflowConfigFlow(ConfigFlow, domain=ECOFLOW_DOMAIN):
                     return candidate
 
             # Last-resort: look for any known product key as substring.
-            for key in device_by_product.keys():
+            for key in device_by_product:
                 if key.casefold() in name_cf:
                     return canonical_product_name(key)
 
